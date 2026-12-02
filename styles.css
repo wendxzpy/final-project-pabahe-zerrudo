@@ -748,3 +748,36 @@ button.clicked {
     transform: translateY(20px);
   }
 }
+
+
+/* BUTTON HOVER EFFECT */
+button {
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+/* When mouse moves over button */
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* When button is clicked */
+button:active {
+  transform: scale(0.94);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+}
+
+/* Keyboard focus effect */
+button:focus-visible {
+  outline: 3px solid #8aaa75;
+  outline-offset: 3px;
+}
+
+/* Disabled buttons */
+button:disabled {
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.6;
+}
