@@ -162,22 +162,7 @@ const trackingStages = [
   { key: "Delivered", detail: "Order completed and received." }
 ];
 
-const ordersHistory = [
-  {
-    id: "HH-1042",
-    placedAt: "2026-11-24 09:15 AM",
-    deliveredAt: null,
-    deliveryLabel: "Campus Hub Pickup",
-    deliveryFee: 0,
-    subtotal: 230,
-    totalCost: 230,
-    stageIndex: 1,
-    items: [
-      { name: "Tomatoes", qty: 2, unit: "kg", unitPrice: 45, lineTotal: 90 },
-      { name: "Carabao Mangoes", qty: 1, unit: "kg", unitPrice: 140, lineTotal: 140 }
-    ]
-  }
-];
+const ordersHistory = [];
 
 // Cart & UI state
 const cartItems = [];
@@ -303,7 +288,8 @@ function reorderOrderItems(orderId) {
 function updateCartQuantity(productId, nextQty) {
   const product = getProductById(productId);
   const index = cartItems.findIndex((entry) => entry.productId === productId);
-  if (index === -1 || !product) return;
+  if (index === -1  || !product) return;
+ 
 
   const parsedQty = Number(nextQty);
   if (!Number.isInteger(parsedQty) || parsedQty <= 0) {
@@ -1172,3 +1158,128 @@ populateFarmerFilter();
 updateOrdersBadge();
 updateCartBadge();
 renderProduceCards(produceList);
+document.documentElement.style.scrollBehavior = "smooth";
+
+
+// SMOOTH SCROLL
+document.documentElement.style.scrollBehavior = "smooth";
+
+// PRODUCT SCROLL REVEAL
+const productObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      productObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+function animateProducts() {
+  document.querySelectorAll(".produce-card:not(.show)").forEach((card, index) => {
+    card.classList.add("reveal");
+    card.style.transitionDelay = `${index * 0.08}s`;
+    productObserver.observe(card);
+  });
+}
+
+// BUTTON CLICK EFFECT
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+
+  button.classList.add("clicked");
+
+  setTimeout(() => {
+    button.classList.remove("clicked");
+  }, 180);
+});
+
+// TOAST NOTIFICATION
+function showToast(message) {
+  const toast = document.createElement("div");
+  toast.className = "toast-message";
+  toast.textContent = message;
+
+  document.body.appendChild(toast);
+
+  setTimeout(() => {
+    toast.classList.add("hide");
+
+    setTimeout(() => toast.remove(), 300);
+  }, 2500);
+}
+
+
+// ORDER SUMMARY FUNCTIONALITY
+
+const cartButton = document.getElementById("toggle-cart-btn");
+const cartPanel = document.getElementById("order-summary-panel");
+
+function displayOrderSummary() {
+  if (!cartPanel) return;
+
+  if (typeof cart === "undefined" || cart.length === 0) {
+    cartPanel.innerHTML = `
+      <h2>Order Summary</h2>
+      <p>Your cart is currently empty.</p>
+    `;
+    return;
+  }
+
+  let subtotal = 0;
+
+  const itemsHTML = cart.map(item => {
+    const itemTotal = item.price * item.quantity;
+    subtotal += itemTotal;
+
+    return `
+      <div class="cart-item-row">
+        <div class="cart-item-info">
+          <strong>${item.name}</strong>
+          <span>₱${item.price.toFixed(2)} × ${item.quantity}</span>
+        </div>
+
+        <strong>₱${itemTotal.toFixed(2)}</strong>
+      </div>
+    `;
+  }).join("");
+
+  cartPanel.innerHTML = `
+    <div class="panel-header-row">
+      <h2>Order Summary</h2>
+      <button type="button" class="secondary-btn" id="close-summary">
+        Close
+      </button>
+    </div>
+
+    ${itemsHTML}
+
+    <div class="order-totals-box">
+      <h3>Total: ₱${subtotal.toFixed(2)}</h3>
+    </div>
+
+    <button type="button" class="details-btn" id="checkout-summary">
+      Proceed to Checkout
+    </button>
+  `;
+
+  document.getElementById("close-summary").addEventListener("click", () => {
+    cartPanel.hidden = true;
+  });
+
+  document.getElementById("checkout-summary").addEventListener("click", () => {
+    if (typeof checkout === "function") {
+      checkout();
+    } else {
+      alert("Please connect your existing checkout function.");
+    }
+  });
+}
+
+cartButton?.addEventListener("click", () => {
+  cartPanel.hidden = !cartPanel.hidden;
+
+  if (!cartPanel.hidden) {
+    displayOrderSummary();
+  }
+});

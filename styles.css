@@ -672,3 +672,79 @@ body {
   border-color: #b7dec3;
   background: #f4fbf6;
 }
+
+
+/* PRODUCT CARD HOVER EFFECT */
+.produce-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.produce-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 16px 30px rgba(27, 36, 28, 0.13);
+}
+
+.produce-image {
+  transition: transform 0.45s ease;
+}
+
+.produce-card:hover .produce-image {
+  transform: scale(1.06);
+}
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* BUTTON ANIMATION */
+button {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button.clicked {
+  transform: scale(0.95);
+}
+
+/* SUCCESS NOTIFICATION */
+.toast-message {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  padding: 14px 20px;
+  background: var(--accent-farm);
+  color: white;
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  animation: toastIn 0.35s ease forwards;
+}
+
+.toast-message.hide {
+  animation: toastOut 0.3s ease forwards;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toastOut {
+  to {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
